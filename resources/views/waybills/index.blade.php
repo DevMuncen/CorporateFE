@@ -68,6 +68,7 @@
                     </tbody>
                 </table>
             </div>
+            <div id="waybillsPagination" class="px-6 pb-4"></div>
         </div>
 
     </div>
@@ -75,28 +76,37 @@
     @push('scripts')
     <script>
         let wbTimer = null;
+        let wbCurrentPage = 1;
         function debounceFetchWaybills() {
             clearTimeout(wbTimer);
-            wbTimer = setTimeout(fetchWaybills, 350);
+            wbTimer = setTimeout(() => fetchWaybills(1), 350);
         }
 
-        async function fetchWaybills() {
+        async function fetchWaybills(page = wbCurrentPage) {
+            wbCurrentPage = page || 1;
             const tbody = document.getElementById('waybillsTableBody');
             const search = document.getElementById('wbSearch').value;
             const status = document.getElementById('wbStatusFilter').value;
 
             try {
                 const res = await axios.get('/api/waybills', {
-                    params: { search, status }
+                    params: { search, status, page: wbCurrentPage, per_page: 15 }
                 });
-                const data = res.data?.data?.data || res.data?.data || [];
+                const raw = res.data?.data;
+                const isPaginated = raw && !Array.isArray(raw) && Array.isArray(raw.data);
+                const allData = isPaginated ? raw.data : (Array.isArray(raw) ? raw : []);
+                const paged = (!isPaginated && window.paginateArray)
+                    ? window.paginateArray(allData, wbCurrentPage, 15)
+                    : { items: allData, meta: { current_page: Number(raw?.current_page || wbCurrentPage), last_page: Number(raw?.last_page || 1), per_page: Number(raw?.per_page || 15), total: Number(raw?.total ?? allData.length), from: raw?.from, to: raw?.to } };
 
-                if (!data.length) {
+                if (!paged.items.length) {
                     tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-slate-400">Belum ada surat jalan / waybill yang diterbitkan.</td></tr>`;
+                    window.renderTablePagination?.('waybillsPagination', paged.meta, p => fetchWaybills(p), 'waybill');
                     return;
                 }
+                const startIdx = (paged.meta.current_page - 1) * paged.meta.per_page;
 
-                tbody.innerHTML = data.map((wb, idx) => {
+                tbody.innerHTML = paged.items.map((wb, idx) => {
                     const statusKey = (wb.status || 'draft').toLowerCase();
                     const statusClass = {
                         'draft': 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
@@ -118,7 +128,7 @@
 
                     return `
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                            <td class="py-3.5 pl-6 font-bold text-slate-500">${idx + 1}</td>
+                            <td class="py-3.5 pl-6 font-bold text-slate-500">${startIdx + idx + 1}</td>
                             <td class="py-3.5 font-mono font-bold text-blue-600 dark:text-blue-400">
                                 <a href="/waybills/${wb.id}" class="hover:underline">${wb.waybill_number || 'WB-#' + wb.id}</a>
                                 <div class="text-[10px] text-slate-400 font-sans font-normal">${wb.created_at ? new Date(wb.created_at).toLocaleDateString('id-ID') : 'Hari ini'}</div>
@@ -156,6 +166,7 @@
                         </tr>
                     `;
                 }).join('');
+                window.renderTablePagination?.('waybillsPagination', paged.meta, p => fetchWaybills(p), 'waybill');
             } catch (err) {
                 console.error('Fetch waybills error:', err);
                 tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-slate-400">Gagal memuat waybill.</td></tr>`;

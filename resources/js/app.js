@@ -199,3 +199,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+window.paginateArray = function (items, page = 1, perPage = 15) {
+    const list = Array.isArray(items) ? items : [];
+    const total = list.length;
+    const size = Math.max(1, Number(perPage) || 15);
+    const lastPage = Math.max(1, Math.ceil(total / size));
+    const currentPage = Math.min(Math.max(1, Number(page) || 1), lastPage);
+    const start = (currentPage - 1) * size;
+    return {
+        items: list.slice(start, start + size),
+        meta: {
+            current_page: currentPage,
+            last_page: lastPage,
+            per_page: size,
+            total,
+            from: total === 0 ? 0 : start + 1,
+            to: total === 0 ? 0 : Math.min(start + size, total),
+        },
+    };
+};
+
+window.renderTablePagination = function (containerOrId, meta, onPageChange, itemLabel = 'data') {
+    const container = typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+    if (!container || !meta) return;
+    const total = Number(meta.total ?? 0);
+    const perPage = Number(meta.per_page ?? 15);
+    const currentPage = Number(meta.current_page ?? 1);
+    const lastPage = Math.max(1, Number(meta.last_page ?? Math.ceil(total / perPage)) || 1);
+    const from = meta.from ?? (total === 0 ? 0 : (currentPage - 1) * perPage + 1);
+    const to = meta.to ?? (total === 0 ? 0 : Math.min(currentPage * perPage, total));
+    const pages = [];
+    for (let p = 1; p <= lastPage; p++) {
+        if (p === 1 || p === lastPage || Math.abs(p - currentPage) <= 1) pages.push(p);
+        else if (pages[pages.length - 1] !== '...') pages.push('...');
+    }
+    container.innerHTML = `
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+            <div>Menampilkan <span class="font-semibold text-slate-800 dark:text-slate-200">${from}–${to}</span> dari <span class="font-semibold text-slate-800 dark:text-slate-200">${total}</span> ${itemLabel}</div>
+            <div class="inline-flex items-center gap-1 flex-wrap">
+                <button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium">Prev</button>
+                ${pages.map(p => p === '...' ? '<span class="px-1.5 text-slate-400">...</span>' : `<button type="button" data-page="${p}" class="px-2.5 py-1 rounded-lg border font-semibold ${p === currentPage ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50'}">${p}</button>`).join('')}
+                <button type="button" data-page="${currentPage + 1}" ${currentPage >= lastPage ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium">Next</button>
+            </div>
+        </div>
+    `;
+    container.querySelectorAll('button[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const p = Number(btn.getAttribute('data-page'));
+            if (!btn.disabled && p >= 1 && p <= lastPage && p !== currentPage && typeof onPageChange === 'function') onPageChange(p);
+        });
+    });
+};

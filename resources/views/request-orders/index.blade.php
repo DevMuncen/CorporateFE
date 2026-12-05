@@ -78,6 +78,7 @@
                     </tbody>
                 </table>
             </div>
+            <div id="rosPagination" class="px-6 pb-4"></div>
         </div>
 
     </div>
@@ -85,29 +86,37 @@
     @push('scripts')
     <script>
         let searchTimer = null;
+        let roCurrentPage = 1;
         function debounceFetchROs() {
             clearTimeout(searchTimer);
-            searchTimer = setTimeout(fetchRequestOrders, 350);
+            searchTimer = setTimeout(() => fetchRequestOrders(1), 350);
         }
 
-        async function fetchRequestOrders() {
+        async function fetchRequestOrders(page = roCurrentPage) {
+            roCurrentPage = page || 1;
             const tbody = document.getElementById('rosTableBody');
             const search = document.getElementById('roSearch').value;
             const status = document.getElementById('roStatusFilter').value;
 
             try {
                 const res = await axios.get('/api/request-orders', {
-                    params: { search, status }
+                    params: { search, status, page: roCurrentPage, per_page: 15 }
                 });
                 const raw = res.data?.data;
-                const data = Array.isArray(raw) ? raw : (raw?.data || []);
+                const isPaginated = raw && !Array.isArray(raw) && Array.isArray(raw.data);
+                const allData = isPaginated ? raw.data : (Array.isArray(raw) ? raw : []);
+                const paged = (!isPaginated && window.paginateArray)
+                    ? window.paginateArray(allData, roCurrentPage, 15)
+                    : { items: allData, meta: { current_page: Number(raw?.current_page || roCurrentPage), last_page: Number(raw?.last_page || 1), per_page: Number(raw?.per_page || 15), total: Number(raw?.total ?? allData.length), from: raw?.from, to: raw?.to } };
 
-                if (!data.length) {
+                if (!paged.items.length) {
                     tbody.innerHTML = `<tr><td colspan="9" class="py-12 text-center text-slate-400">Tidak ada request order ditemukan. <a href="/request-orders/create" class="text-blue-600 font-bold hover:underline">Buat RO sekarang &rarr;</a></td></tr>`;
+                    window.renderTablePagination?.('rosPagination', paged.meta, p => fetchRequestOrders(p), 'request order');
                     return;
                 }
+                const startIdx = (paged.meta.current_page - 1) * paged.meta.per_page;
 
-                tbody.innerHTML = data.map((ro, idx) => {
+                tbody.innerHTML = paged.items.map((ro, idx) => {
                     const statusClass = {
                         'draft': 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
                         'submitted': 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
@@ -131,7 +140,7 @@
 
                     return `
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                            <td class="py-3.5 pl-6 font-bold text-slate-500">${idx + 1}</td>
+                            <td class="py-3.5 pl-6 font-bold text-slate-500">${startIdx + idx + 1}</td>
                             <td class="py-3.5 font-mono font-bold text-blue-600 dark:text-blue-400">${ro.order_number || ro.ro_number || 'RO-#' + ro.id}</td>
                             <td class="py-3.5 text-slate-500">${dateFormatted}</td>
                             <td class="py-3.5 font-medium text-slate-800 dark:text-slate-200">${warehouseLabel}</td>
@@ -176,6 +185,7 @@
                         </tr>
                     `;
                 }).join('');
+                window.renderTablePagination?.('rosPagination', paged.meta, p => fetchRequestOrders(p), 'request order');
             } catch (err) {
                 console.error('Fetch ROs error:', err);
                 tbody.innerHTML = `<tr><td colspan="9" class="py-12 text-center text-slate-400">Gagal memuat request order.</td></tr>`;
