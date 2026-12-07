@@ -17,6 +17,10 @@
                     </p>
                 </div>
                 <div class="flex items-center gap-2.5 shrink-0">
+                    <a href="/reports/pdf/corporate-invoices" target="_blank" class="bg-rose-600 hover:bg-rose-700 text-white py-2 px-3.5 rounded-lg flex items-center gap-1.5 text-xs font-bold shadow-xs transition-all">
+                        <iconify-icon icon="solar:file-download-bold" class="text-base"></iconify-icon>
+                        <span>Export PDF</span>
+                    </a>
                     <button type="button" onclick="corpInvoiceApp.loadData()" class="!bg-white dark:!bg-slate-700 hover:!bg-slate-50 dark:hover:!bg-slate-600 !text-slate-700 dark:!text-slate-200 py-2 px-3.5 rounded-lg flex items-center gap-1.5 text-xs font-semibold border border-slate-300 dark:border-slate-600 shadow-xs transition-colors">
                         <iconify-icon icon="solar:refresh-linear" class="text-base !text-slate-700 dark:!text-slate-200"></iconify-icon>
                         <span>{{ __('Refresh') }}</span>

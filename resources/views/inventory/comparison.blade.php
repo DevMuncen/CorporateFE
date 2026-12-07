@@ -15,6 +15,10 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="window.open('/reports/pdf/inventory-comparison?' + new URLSearchParams({ search: document.getElementById('compSearch')?.value || '', warehouse_id: document.getElementById('compWarehouseFilter')?.value || '' }).toString(), '_blank')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-all flex items-center gap-1.5">
+                    <iconify-icon icon="solar:file-download-bold" class="text-base"></iconify-icon>
+                    <span>Export PDF</span>
+                </button>
                 <a href="/inventory/item-ins" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-sm transition-all flex items-center gap-1.5">
                     <iconify-icon icon="solar:import-bold"></iconify-icon>
                     <span>+ Catat Inbound Restock</span>

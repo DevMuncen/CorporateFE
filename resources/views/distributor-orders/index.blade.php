@@ -10,6 +10,10 @@
                     Permintaan pasokan barang dari pelanggan / customer untuk diproses menjadi Request Order
                 </p>
             </div>
+            <a href="/reports/pdf/distributor-orders" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-xs transition-all inline-flex items-center gap-1.5 self-start sm:self-auto">
+                <iconify-icon icon="solar:file-download-bold" class="text-base"></iconify-icon>
+                <span>Export PDF</span>
+            </a>
         </div>
 
         <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">

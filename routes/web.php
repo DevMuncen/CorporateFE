@@ -71,6 +71,7 @@ Route::middleware(['bff.auth'])->group(function () {
     Route::get('/finance/distributor-invoices/{id}/pdf', [DistributorInvoiceController::class, 'proxyPdf'])->name('finance.distributor-invoices.pdf');
     Route::get('/finance/corporate-invoices', [DistributorInvoiceController::class, 'corporateInvoices'])->name('finance.corporate-invoices');
     Route::get('/finance/corporate-invoices/{id}/pdf', [DistributorInvoiceController::class, 'proxyCorporateInvoicePdf'])->name('finance.corporate-invoices.pdf');
+    Route::get('/reports/pdf/{report}', [\App\Http\Controllers\ReportPdfController::class, 'download'])->name('reports.pdf');
     Route::get('/finance/bank-accounts', [BankAccountController::class, 'index'])->name('finance.bank-accounts');
 
     // User Management (Corporate PIC Admin & Team)
