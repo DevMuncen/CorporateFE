@@ -37,8 +37,14 @@ class ProxyController extends Controller
 
         $contentType = $response->header('Content-Type') ?? 'application/json';
 
-        return response($response->body(), $response->status())
+        $res = response($response->body(), $response->status())
             ->header('Content-Type', $contentType);
+
+        if ($disposition = $response->header('Content-Disposition')) {
+            $res->header('Content-Disposition', $disposition);
+        }
+
+        return $res;
     }
 
     /**
@@ -75,8 +81,14 @@ class ProxyController extends Controller
         $response = $http->timeout(120)->post($url, $allData);
         $contentType = $response->header('Content-Type') ?? 'application/json';
 
-        return response($response->body(), $response->status())
+        $res = response($response->body(), $response->status())
             ->header('Content-Type', $contentType);
+
+        if ($disposition = $response->header('Content-Disposition')) {
+            $res->header('Content-Disposition', $disposition);
+        }
+
+        return $res;
     }
 
     /**

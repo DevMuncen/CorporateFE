@@ -61,6 +61,16 @@ class DistributorInvoiceController extends ProxyController
         return $this->forward($request, 'GET', "/api/corporate/invoices/{$id}");
     }
 
+    public function proxyPdf(Request $request, $id)
+    {
+        return $this->forward($request, 'GET', "/api/corporate/finance/distributor-invoices/{$id}/pdf");
+    }
+
+    public function proxyCorporateInvoicePdf(Request $request, $id)
+    {
+        return $this->forward($request, 'GET', "/api/corporate/invoices/{$id}/pdf");
+    }
+
     public function proxyUploadPaymentProof(Request $request, $id)
     {
         return $this->forwardMultipart($request, "/api/corporate/invoices/{$id}/payment-proof");

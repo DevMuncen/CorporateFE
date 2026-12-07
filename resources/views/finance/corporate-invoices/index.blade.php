@@ -145,9 +145,15 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="modalVendorSubtitle">Transporter</p>
                     </div>
                 </div>
-                <button type="button" onclick="corpInvoiceApp.closeModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
-                    <iconify-icon icon="solar:close-circle-linear" class="text-xl"></iconify-icon>
-                </button>
+                <div class="flex items-center gap-2">
+                    <a id="corpModalPdfBtn" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold flex items-center gap-1.5 text-xs shadow-xs">
+                        <iconify-icon icon="solar:file-download-bold" class="text-sm"></iconify-icon>
+                        <span>Download PDF</span>
+                    </a>
+                    <button type="button" onclick="corpInvoiceApp.closeModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                        <iconify-icon icon="solar:close-circle-linear" class="text-xl"></iconify-icon>
+                    </button>
+                </div>
             </div>
 
             <!-- Modal Content (Scrollable) -->
@@ -484,9 +490,15 @@
                                 ${statusBadge}
                             </td>
                             <td class="py-3.5 pr-6 text-right">
-                                <button type="button" onclick="corpInvoiceApp.openModal(${inv.id})" class="px-3 py-1 rounded-lg bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-100 transition-all">
-                                    Detail & Bayar
-                                </button>
+                                <div class="inline-flex items-center justify-end gap-1.5">
+                                    <button type="button" onclick="corpInvoiceApp.openModal(${inv.id})" class="px-3 py-1 rounded-lg bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-100 transition-all">
+                                        Detail &amp; Bayar
+                                    </button>
+                                    <a href="/finance/corporate-invoices/${inv.id}/pdf" target="_blank" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 font-bold transition-all text-[11px] inline-flex items-center gap-1" title="Download PDF">
+                                        <iconify-icon icon="solar:file-download-bold" class="text-xs"></iconify-icon>
+                                        <span>PDF</span>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     `;
@@ -497,6 +509,8 @@
 
             async openModal(id) {
                 this.activeInvoiceId = id;
+                const pdfBtn = document.getElementById('corpModalPdfBtn');
+                if (pdfBtn) pdfBtn.href = `/finance/corporate-invoices/${id}/pdf`;
                 const modal = document.getElementById('corpInvoiceModal');
                 modal.classList.remove('hidden');
 

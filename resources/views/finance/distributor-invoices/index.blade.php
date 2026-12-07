@@ -337,9 +337,15 @@
             <!-- Modal Footer with Contextual Workflow Actions -->
             <div class="p-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60 dark:bg-slate-900/30 shrink-0">
                 <div id="distModalWorkflowActions" class="flex flex-wrap items-center gap-2"></div>
-                <button type="button" onclick="distInvoiceApp.closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition-colors">
-                    Tutup
-                </button>
+                <div class="flex items-center gap-2">
+                    <a id="distModalPdfBtn" href="#" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition-colors inline-flex items-center gap-1.5">
+                        <iconify-icon icon="solar:file-download-bold" class="text-sm"></iconify-icon>
+                        <span>Download PDF</span>
+                    </a>
+                    <button type="button" onclick="distInvoiceApp.closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition-colors">
+                        Tutup
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -660,6 +666,10 @@
                                     <button type="button" onclick="distInvoiceApp.openModal(${inv.id})" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-100 transition-all text-[11px]">
                                         Detail
                                     </button>
+                                    <a href="/finance/distributor-invoices/${inv.id}/pdf" target="_blank" class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 font-bold transition-all text-[11px] inline-flex items-center gap-1" title="Download PDF">
+                                        <iconify-icon icon="solar:file-download-bold" class="text-xs"></iconify-icon>
+                                        <span>PDF</span>
+                                    </a>
                                 </div>
                             </td>
                         </tr>
@@ -920,6 +930,8 @@
 
             async openModal(id) {
                 this.activeModalId = id;
+                const pdfBtn = document.getElementById('distModalPdfBtn');
+                if (pdfBtn) pdfBtn.href = `/finance/distributor-invoices/${id}/pdf`;
                 const modal = document.getElementById('distInvoiceModal');
                 modal.classList.remove('hidden');
 
