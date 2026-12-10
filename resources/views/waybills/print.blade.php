@@ -5,73 +5,83 @@
     <title>Surat Jalan Pengiriman | Corporate Logistics</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            color: #1e293b;
+            font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+            font-size: 11.5px;
+            color: #000000;
+            background: #ffffff;
             margin: 0;
             padding: 20px;
+            line-height: 1.45;
         }
         .header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #0f172a;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
+            align-items: flex-end;
+            border-bottom: 3px double #000000;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
         }
         .company-title {
             font-size: 16px;
             font-weight: bold;
-            color: #1e3a8a;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
         .doc-title {
             font-size: 14px;
             font-weight: bold;
             text-align: right;
             text-transform: uppercase;
+            text-decoration: underline;
         }
         .meta-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
+            gap: 12px;
+            margin-bottom: 12px;
         }
         .meta-box {
-            border: 1px solid #cbd5e1;
-            padding: 10px;
-            border-radius: 6px;
+            border: 1px solid #000000;
+            padding: 9px 11px;
         }
         .meta-box h4 {
             margin: 0 0 6px 0;
-            font-size: 11px;
+            font-size: 10.5px;
             text-transform: uppercase;
-            color: #475569;
+            color: #000000;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 3px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
         th, td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid #000000;
             padding: 6px 8px;
             text-align: left;
+            color: #000000;
         }
         th {
-            background-color: #f1f5f9;
+            background-color: #eeeeee;
             text-transform: uppercase;
             font-size: 10px;
+            font-weight: bold;
         }
         .signatures {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             text-align: center;
-            margin-top: 30px;
+            margin-top: 24px;
             gap: 20px;
         }
         .sig-box {
-            border-top: 1px dashed #64748b;
-            padding-top: 50px;
+            border-top: 1px solid #000000;
+            width: 80%;
+            margin: 48px auto 0 auto;
+            padding-top: 4px;
             font-weight: bold;
         }
         @media print {
