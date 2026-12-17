@@ -491,9 +491,11 @@
                 try {
                     await axios.post('/api/inventory/item-ins', payload);
                 } catch (errPost) {
+                    if (errPost.response?.status !== 404) throw errPost;
                     try {
                         await axios.post('/api/internal/corporate/item-ins', payload);
                     } catch (e2) {
+                        if (e2.response?.status !== 404) throw e2;
                         await axios.post('/api/item-ins', payload);
                     }
                 }

@@ -174,14 +174,6 @@ Route::middleware(['bff.auth'])->group(function () {
         Route::post('/inventory/item-outs', [InventoryController::class, 'proxyStoreItemOut']);
         Route::get('/inventory/stocks', [InventoryController::class, 'proxyStocks']);
         Route::get('/inventory/comparison', [InventoryController::class, 'proxyComparison']);
-        Route::get('/inventory/item-ins', [InventoryController::class, 'proxyItemIns']);
-        Route::post('/inventory/item-ins', [InventoryController::class, 'proxyStoreItemIn']);
-        Route::get('/inventory/item-outs', [InventoryController::class, 'proxyItemOuts']);
-        Route::post('/inventory/item-outs', [InventoryController::class, 'proxyStoreItemOut']);
-        Route::get('/item-ins', [InventoryController::class, 'proxyItemIns']);
-        Route::post('/item-ins', [InventoryController::class, 'proxyStoreItemIn']);
-        Route::get('/item-outs', [InventoryController::class, 'proxyItemOuts']);
-        Route::post('/item-outs', [InventoryController::class, 'proxyStoreItemOut']);
 
         // Finance & Invoices
         Route::get('/finance/distributor-invoices', [DistributorInvoiceController::class, 'proxyList']);
@@ -270,14 +262,6 @@ Route::middleware(['bff.auth'])->group(function () {
         Route::get('/orders/{id}/ro-prefill', [CorporateCustomerOrderController::class, 'proxyRoPrefill']);
         Route::get('/inventory/stocks', [InventoryController::class, 'proxyStocks']);
         Route::get('/inventory/comparison', [InventoryController::class, 'proxyComparison']);
-        Route::get('/inventory/item-ins', [InventoryController::class, 'proxyItemIns']);
-        Route::post('/inventory/item-ins', [InventoryController::class, 'proxyStoreItemIn']);
-        Route::get('/inventory/item-outs', [InventoryController::class, 'proxyItemOuts']);
-        Route::post('/inventory/item-outs', [InventoryController::class, 'proxyStoreItemOut']);
-        Route::get('/item-ins', [InventoryController::class, 'proxyItemIns']);
-        Route::post('/item-ins', [InventoryController::class, 'proxyStoreItemIn']);
-        Route::get('/item-outs', [InventoryController::class, 'proxyItemOuts']);
-        Route::post('/item-outs', [InventoryController::class, 'proxyStoreItemOut']);
 
         // Master Excel Template Download & Bulk Import
         Route::get('/master-excel/{entity}/template', [MasterExcelProxyController::class, 'template']);
