@@ -1363,8 +1363,8 @@ window.submitRequestOrder = async function(targetStatus = 'submitted') {
         order_date: roState.order_date,
         departure_date: roState.departure_date || new Date().toISOString().slice(0, 16),
         origin_warehouse_id: roState.origin_warehouse_id || null,
-        origin_city_code: roState.origin_city_code || null,
-        destination_city_code: roState.destination_city_code || null,
+        origin_city_code: roState.origin_city_code ? String(roState.origin_city_code) : null,
+        destination_city_code: roState.destination_city_code ? String(roState.destination_city_code) : null,
         fleet_type_id: roState.fleet_type_id || null,
         cargo_type_id: roState.cargo_type_id || 1,
         total_weight: roState.total_weight || 0,
@@ -1383,7 +1383,7 @@ window.submitRequestOrder = async function(targetStatus = 'submitted') {
                 distributor_id: roState.distributor_id || null,
                 stop_sequence: 1,
                 delivery_type: 1,
-                city_code: roState.destination_city_code || null,
+                city_code: roState.destination_city_code ? String(roState.destination_city_code) : null,
                 recipient_name: roState.recipient_name || '',
                 recipient_phone: roState.recipient_phone || '',
                 address: roState.destination_address || '',
@@ -1410,7 +1410,10 @@ window.submitRequestOrder = async function(targetStatus = 'submitted') {
         });
     } catch (err) {
         console.error('Submit Request Order error:', err);
-        const errMsg = err.response?.data?.message || 'Gagal memproses Request Order. Silakan periksa kembali data Anda.';
+        const fieldErrors = err.response?.data?.errors
+            ? Object.values(err.response.data.errors).flat().join(' • ')
+            : '';
+        const errMsg = fieldErrors || err.response?.data?.message || 'Gagal memproses Request Order. Silakan periksa kembali data Anda.';
         Swal.fire({
             icon: 'error',
             title: targetStatus === 'draft' ? 'Gagal Menyimpan Draft' : 'Gagal Mengajukan RO',
